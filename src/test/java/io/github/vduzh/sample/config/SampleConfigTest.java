@@ -3,7 +3,6 @@ package io.github.vduzh.sample.config;
 import io.github.vduzh.sample.annotation.EnableSample;
 import io.github.vduzh.sample.autoconfigure.SampleAutoConfiguration;
 import io.github.vduzh.sample.service.SampleService;
-import io.github.vduzh.sample.service.impl.DefaultSampleService;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -29,7 +28,6 @@ class SampleConfigTest {
         // when / then
         runner.run(context -> {
             assertThat(context).hasSingleBean(SampleService.class);
-            assertThat(context.getBean(SampleService.class)).isInstanceOf(DefaultSampleService.class);
             assertThat(context.getBean(SampleService.class).greet("World")).isEqualTo("Hello, World!");
         });
     }

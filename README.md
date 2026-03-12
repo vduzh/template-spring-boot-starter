@@ -128,9 +128,7 @@ src/main/java/io/github/vduzh/sample/
 ├── config/
 │   └── SampleConfig.java              — creates beans explicitly (no @ComponentScan)
 └── service/
-    ├── SampleService.java             — public interface
-    └── impl/
-        └── DefaultSampleService.java  — default implementation
+    └── SampleService.java             — greeting service
 
 src/main/resources/
 └── META-INF/spring/
@@ -139,8 +137,8 @@ src/main/resources/
 src/test/java/io/github/vduzh/sample/
 ├── config/
 │   └── SampleConfigTest.java          — auto-configuration context tests
-└── service/impl/
-    └── DefaultSampleServiceTest.java  — unit tests
+└── service/
+    └── SampleServiceTest.java         — unit tests
 ```
 
 ## Key design patterns
@@ -152,6 +150,8 @@ src/test/java/io/github/vduzh/sample/
 3. **Auto-configuration entry point** — `SampleAutoConfiguration` is registered in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` (Spring Boot 3.x mechanism). Its only job is to bind `SampleProperties`.
 
 4. **Configuration properties** — `SampleProperties` with `@ConfigurationProperties(prefix = "sample")` provides type-safe, IDE-friendly configuration with metadata generated at compile time by `spring-boot-configuration-processor`.
+
+5. **Auto-configuration testing with `ApplicationContextRunner`** — `SampleConfigTest` uses Spring Boot's `ApplicationContextRunner` instead of `@SpringBootTest`. This is the recommended approach for testing auto-configurations: it doesn't start a full application context, runs faster, and lets you verify different configuration scenarios (enabled/disabled, custom properties) within a single test class.
 
 ## Tech stack
 

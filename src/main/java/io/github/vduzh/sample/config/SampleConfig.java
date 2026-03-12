@@ -1,7 +1,6 @@
 package io.github.vduzh.sample.config;
 
 import io.github.vduzh.sample.autoconfigure.SampleProperties;
-import io.github.vduzh.sample.service.impl.DefaultSampleService;
 import io.github.vduzh.sample.service.SampleService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,8 +8,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Core configuration imported by {@link io.github.vduzh.sample.annotation.EnableSample @EnableSample}.
  *
- * <p>Registers the {@link SampleService} bean backed by
- * {@link DefaultSampleService} with the greeting prefix
+ * <p>Registers the {@link SampleService} bean with the greeting prefix
  * from {@link SampleProperties}.
  *
  * <p><b>Note:</b> This starter does not use {@code @ComponentScan}. All beans are
@@ -26,10 +24,10 @@ public class SampleConfig {
      * Creates the {@link SampleService} bean.
      *
      * @param properties configuration properties providing the greeting prefix
-     * @return a new {@link DefaultSampleService} instance
+     * @return a new {@link SampleService} instance
      */
     @Bean
     public SampleService sampleService(SampleProperties properties) {
-        return new DefaultSampleService(properties.getGreeting());
+        return new SampleService(properties.getGreeting());
     }
 }
